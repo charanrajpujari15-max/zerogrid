@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zero Grid Solar | Future of Energy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FFC107; /* Solar Yellow */
+            --dark: #0A2540;    /* Dark Blue */
+            --light-bg: #F8FAFC;
+            --white: #FFFFFF;
+            --gray: #64748B;
+            --success: #10B981;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        /* --- UI Components --- */
+
+        .header {
+            background: var(--dark);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .container {
+            padding: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            margin-bottom: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+            background: #e5ad00;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Navigation --- */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.8rem 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: var(--gray);
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--dark);
+        }
+
+        .nav-item.active i {
+            color: var(--primary);
+        }
+
+        /* --- Floating Button --- */
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        /* --- Pages Specific Styles --- */
+
+        .hero {
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .hero p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 1rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 1.2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #edf2f7;
+        }
+
+        .feature-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-card span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .result-card {
+            background: var(--dark);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-top: 1.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .service-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .success-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--white);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-overlay i {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1><i class="fas fa-solar-panel"></i> Zero Grid Solar</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Know Your Solar Savings in 30 Seconds</h2>
+                <p>Reduce your electricity bill by up to 90% using rooftop solar.</p>
+                <button class="btn btn-primary" onclick="navigateTo('calculator')">
+                    <i class="fas fa-calculator"></i> Calculate Solar Savings
+                </button>
+                <button class="btn btn-outline" onclick="navigateTo('survey')">
+                    <i class="fas fa-calendar-check"></i> Book Free Solar Survey
+                </button>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Zero upfront options</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-university"></i>
+                    <span>Govt. subsidy assistance</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-infinity"></i>
+                    <span>25 year solar life</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tools"></i>
+                    <span>Complete installation</span>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 2rem;" onclick="navigateTo('why-solar')">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Why switch to Solar?</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Learn how solar transforms your savings.</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: var(--primary);"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULATOR PAGE -->
+        <section id="calculator" class="section">
+            <h2 style="margin-bottom: 1.5rem;">Solar Savings Calculator</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label>Monthly Electricity Bill (₹)</label>
+                    <input type="number" id="billInput" class="form-control" placeholder="e.g. 5000">
+                </div>
+                <div class="form-group">
+                    <label>Property Type</label>
+                    <select class="form-control" id="calcProperty">
+                        <option value="Home">Home / Residential</option>
+                        <option value="Society">Housing Society</option>
+                        <option value="Business">Business / Commercial</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="calculateSolar()">Calculate Now</button>
+            </div>
+
+            <div id="calcResults" style="display: none;">
+                <div class="result-card">
+                    <h3 style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Estimate Results</h3>
+                    <div class="result-item">
+                        <span>System Size</span>
+                        <span class="result-value" id="resSize">0 kW</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Monthly Generation</span>
+                        <span class="result-value" id="resGen">0 Units</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Monthly Savings</span>
+                        <span class="result-value" id="resSavings">₹ 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Bill After Solar</span>
+                        <span class="result-value" id="resNewBill">₹ 500*</span>
+                    </div>
+                    <div class="result-item" style="border: none; margin-top: 10px; background: rgba(255,193,7,0.1); padding: 10px; border-radius: 10px;">
+                        <span>25 Year Savings</span>
+                        <span class="result-value" id="resLifetime" style="font-size: 1.2rem;">₹ 0</span>
+                    </div>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--gray); text-align: center; margin-top: 10px;">*Fixed charges & taxes extra as per utility.</p>
+                <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="navigateTo('survey')">Book Free Survey to Lock-in</button>
+            </div>
+        </section>
+
+        <!-- SURVEY PAGE -->
+        <section id="survey" class="section">
+            <h2 style="margin-bottom: 1rem;">Book Free Solar Survey</h2>
+            <p style="color: var(--gray); margin-bottom: 1.5rem;">Our expert will visit your site for a technical feasibility study.</p>
+            <div class="card">
+                <form id="surveyForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" id="surveyName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" class="form-control" id="surveyPhone" required placeholder="Enter 10 digit number">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea class="form-control" id="surveyAddress" rows="2" required placeholder="Full address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select class="form-control" id="surveyProperty">
+                            <option>Home</option>
+                            <option>Society</option>
+                            <option>Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Bill Amount</label>
+                        <input type="number" class="form-control" id="surveyBill" placeholder="Average monthly bill">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="section">
+            <h2 style="margin-bottom: 1.5rem;">Our Services</h2>
+            
+            <div class="card">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Residential Solar Installation</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Tailored solutions for independent houses and villas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Housing Society Solar</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Reduce common area electricity bills for apartments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-industry"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Commercial Solar</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Helping businesses cut operational costs with large-scale solar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Net Metering Assistance</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">We handle the documentation and utility approvals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 4px;">Solar Maintenance</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray);">Professional cleaning and health checks for your panels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY SOLAR PAGE -->
+        <section id="why-solar" class="section">
+            <h2 style="margin-bottom: 1.5rem;">Why Go Solar?</h2>
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-chart-line"></i> Rising Costs</h4>
+                <p>Grid electricity prices increase every year by 5-7%. Solar locks in your energy price for 25 years.</p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-piggy-bank"></i> Massive Savings</h4>
+                <p>Solar can reduce electricity bills by 70% to 90%, allowing the system to pay for itself in 3-4 years.</p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-shield-alt"></i> Durability</h4>
+                <p>Modern solar panels have no moving parts and come with a performance warranty of 25+ years.</p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-leaf"></i> Eco-Friendly</h4>
+                <p>A typical home solar plant reduces CO2 emissions equivalent to planting 50+ trees every year.</p>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="section">
+            <h2 style="margin-bottom: 1.5rem;">About Zero Grid Solar</h2>
+            <div class="card">
+                <p style="margin-bottom: 1rem;">Zero Grid Solar helps homes and housing societies reduce electricity bills using reliable rooftop solar systems.</p>
+                <p style="margin-bottom: 1rem;">We manage everything from <b>site survey and design</b> to <b>installation and subsidy processing</b>. Our goal is to make solar transition seamless and affordable for everyone.</p>
+                <div style="background: var(--light-bg); padding: 1rem; border-radius: 12px; font-weight: 600; text-align: center;">
+                    "Empowering Mumbai with Clean Energy"
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="section">
+            <h2 style="margin-bottom: 1.5rem;">Contact Us</h2>
+            <div class="card">
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">Have questions? Reach out to our solar experts.</p>
+                
+                <a href="tel:+919876543210" class="btn btn-outline">
+                    <i class="fas fa-phone"></i> Call Us
+                </a>
+                <a href="https://wa.me/919876543210" class="btn btn-outline" style="border-color: #25D366; color: #25D366;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="mailto:hello@zerogridsolar.com" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Email Us
+                </a>
+
+                <div style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1.5rem;">
+                    <h4 style="margin-bottom: 8px;">Service Area</h4>
+                    <p style="color: var(--gray);"><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Mumbai, Thane, Navi Mumbai, and nearby regions.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Success Message Overlay -->
+    <div id="successMessage" class="success-overlay">
+        <i class="fas fa-check-circle"></i>
+        <h2>Thank You!</h2>
+        <p>Our solar expert will contact you shortly.</p>
+        <button class="btn btn-primary" style="margin-top: 2rem; width: auto; min-width: 200px;" onclick="closeSuccess()">Close</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('home')" id="nav-home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('calculator')" id="nav-calculator">
+            <i class="fas fa-calculator"></i>
+            <span>Calculator</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('survey')" id="nav-survey">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Survey</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('services')" id="nav-services">
+            <i class="fas fa-layer-group"></i>
+            <span>Services</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('contact')" id="nav-contact">
+            <i class="fas fa-phone-alt"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigateTo(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Show target section
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Update nav icons active state
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            const activeNav = document.getElementById('nav-' + (pageId === 'why-solar' || pageId === 'about' ? 'home' : pageId));
+            if (activeNav) activeNav.classList.add('active');
+        }
+
+        // --- Calculator Logic ---
+        function calculateSolar() {
+            const bill = parseFloat(document.getElementById('billInput').value);
+            
+            if (!bill || bill <= 0) {
+                alert("Please enter a valid bill amount.");
+                return;
+            }
+
+            // Logic provided:
+            // kW = bill / 1200
+            // monthlyGen = kW * 120
+            // savings = gen * 10
+            
+            const kwSize = (bill / 1200).toFixed(1);
+            const generation = Math.round(kwSize * 120);
+            const monthlySavings = generation * 10;
+            const lifetimeSavings = monthlySavings * 12 * 25;
+            
+            // Display
+            document.getElementById('resSize').innerText = kwSize + " kW";
+            document.getElementById('resGen').innerText = generation + " Units";
+            document.getElementById('resSavings').innerText = "₹ " + monthlySavings.toLocaleString('en-IN');
+            document.getElementById('resLifetime').innerText = "₹ " + lifetimeSavings.toLocaleString('en-IN');
+            
+            // Show results section
+            document.getElementById('calcResults').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('calcResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Form Submission ---
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect Data
+            const formData = {
+                name: document.getElementById('surveyName').value,
+                phone: document.getElementById('surveyPhone').value,
+                address: document.getElementById('surveyAddress').value,
+                property: document.getElementById('surveyProperty').value,
+                bill: document.getElementById('surveyBill').value,
+                date: new Date().toISOString()
+            };
+
+            // Store in LocalStorage
+            let bookings = JSON.parse(localStorage.getItem('solar_bookings') || '[]');
+            bookings.push(formData);
+            localStorage.setItem('solar_bookings', JSON.stringify(bookings));
+
+            // Success UI
+            document.getElementById('successMessage').style.display = 'flex';
+            this.reset();
+        });
+
+        function closeSuccess() {
+            document.getElementById('successMessage').style.display = 'none';
+            navigateTo('home');
+        }
+
+        // Simple PWA install prompt logic (simulated)
+        window.addEventListener('load', () => {
+            console.log("Zero Grid Solar PWA Ready");
+        });
+    </script>
+</body>
+</html>
